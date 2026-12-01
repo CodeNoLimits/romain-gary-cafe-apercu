@@ -168,6 +168,52 @@ a[href^="tel:"],bdi{white-space:nowrap}
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "CafeOrCoffeeShop", "name": "Café Bistro Romain Gary", "url": "https://codenolimits.github.io/romain-gary-cafe/", "telephone": "+972546657655", "servesCuisine": "French", "address": {"@type": "PostalAddress", "streetAddress": "35 Hillel Street", "addressLocality": "Jerusalem", "postalCode": "9458133", "addressCountry": "IL"}, "image": "https://codenolimits.github.io/romain-gary-cafe/assets/hero-1280.webp", "sameAs": ["https://www.instagram.com/romain.gary.cafe.bistro/", "https://www.facebook.com/1318589584681874"]}</script>
 </head>
 <body>
+<div id="rg-gate" hidden role="dialog" aria-modal="true" aria-labelledby="rg-gate-t">
+<style>
+#rg-gate{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:28px 22px;overflow:auto;color:var(--cream);
+background:radial-gradient(120% 70% at 50% 0%,rgba(201,164,92,.20),transparent 62%),var(--ink)}
+#rg-gate[hidden]{display:none}
+#rg-gate .in{width:100%;max-width:420px;text-align:center}
+#rg-gate .br{font-family:var(--serif);letter-spacing:.34em;font-size:15px;color:var(--gold2);margin:0 0 6px;direction:ltr}
+#rg-gate .br small{display:block;letter-spacing:.42em;font-size:10px;color:var(--muted);margin-top:6px;font-family:var(--sans)}
+#rg-gate .lz{color:var(--gold);font-size:11px;margin:16px 0 14px}
+#rg-gate h2{font-family:var(--serif);font-weight:500;font-size:clamp(27px,7.4vw,34px);line-height:1.18;margin:0 0 8px;color:var(--cream)}
+#rg-gate .q{font-family:var(--sans);font-size:15px;color:#c9c1b1;margin:0 0 24px}
+#rg-gate .b{display:flex;flex-direction:column;justify-content:center;align-items:center;width:100%;box-sizing:border-box;min-height:68px;padding:14px 18px;margin:0 0 12px;border-radius:4px;border:1px solid rgba(201,164,92,.55);
+background:rgba(255,255,255,.03);color:var(--cream);font-family:var(--sans);text-decoration:none;cursor:pointer;transition:background .25s var(--ease),transform .25s var(--ease),border-color .25s var(--ease)}
+#rg-gate .b b{display:block;font-size:18px;font-weight:600;letter-spacing:.01em}
+#rg-gate .b small{display:block;font-size:13px;color:#b9b09f;margin-top:4px}
+#rg-gate .b1{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--ink)}
+#rg-gate .b1 small{color:#3b3323}
+#rg-gate .b:hover,#rg-gate .b:focus-visible{transform:translateY(-2px);border-color:var(--gold2);outline:none}
+#rg-gate .b:focus-visible{box-shadow:0 0 0 3px rgba(231,207,152,.45)}
+#rg-gate .lg{margin:18px 0 0;font-family:var(--sans);font-size:13px;color:var(--muted);direction:ltr}
+#rg-gate .lg a{color:var(--gold2);text-decoration:none;padding:8px 6px;display:inline-block}
+@media (prefers-reduced-motion:no-preference){#rg-gate .in>*{opacity:0;transform:translateY(10px);animation:rgUp .6s var(--ease) forwards}
+#rg-gate .in>*:nth-child(2){animation-delay:.06s}#rg-gate .in>*:nth-child(3){animation-delay:.12s}#rg-gate .in>*:nth-child(4){animation-delay:.18s}
+#rg-gate .in>*:nth-child(5){animation-delay:.26s}#rg-gate .in>*:nth-child(6){animation-delay:.34s}#rg-gate .in>*:nth-child(7){animation-delay:.42s}#rg-gate .in>*:nth-child(8){animation-delay:.5s}
+@keyframes rgUp{to{opacity:1;transform:none}}}
+</style>
+<div class="in">
+<p class="br">ROMAIN GARY<small>CAFÉ · BISTRO</small></p>
+<p class="lz" aria-hidden="true">◆</p>
+<h2 id="rg-gate-t">ברוכים הבאים<br>לקפה ביסטרו רומן גארי</h2>
+<p class="q">מה תרצו לעשות?</p>
+<button type="button" class="b b1" id="rg-gate-go"><b>כניסה לאתר</b><small>תפריט והזמנת שולחן</small></button>
+<a class="b" href="https://search.google.com/local/writereview?placeid=ChIJ5YEl99UpAxURiVyrY5zJd4Y" target="_blank" rel="noopener"><b>השאירו לנו ביקורת בגוגל</b><small>זה לוקח רק דקה, ועוזר לנו מאוד</small></a>
+<a class="b" href="https://www.google.com/maps/place/?q=place_id:ChIJ5YEl99UpAxURiVyrY5zJd4Y" target="_blank" rel="noopener"><b>הביקורות עלינו בגוגל</b></a>
+<p class="lg"><a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="en/" hreflang="en" lang="en">English</a></p>
+</div>
+<script>
+/* Écran d'arrivée du code QR (flyers et tables) : seulement sur l'adresse nue. Les publicités arrivent avec ?utm_… et passent directement au site. */
+(function(){try{var g=document.getElementById('rg-gate'),d=document.documentElement;
+if(location.search||location.hash||sessionStorage.getItem('rgGate')||(document.referrer&&document.referrer.indexOf(location.host)>-1))return;
+function c(){g.hidden=true;d.style.overflow='';try{sessionStorage.setItem('rgGate','1')}catch(e){}}
+g.hidden=false;d.style.overflow='hidden';var go=document.getElementById('rg-gate-go');go.onclick=c;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)c()});
+setTimeout(function(){try{go.focus({preventScroll:true})}catch(e){}},700)}catch(e){}})();
+</script>
+</div>
 <a class="skip" href="#main">דילוג לתוכן</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="./"><b>ROMAIN GARY</b><small>CAFÉ · BISTRO</small></a>
@@ -200,7 +246,7 @@ a[href^="tel:"],bdi{white-space:nowrap}
 
 <section class="light" id="soirees"><div class="wrap">
 <div class="rv"><p class="eyebrow">03 / ההצעות</p><h2>מהבוקר<br><em>עד הערב.</em></h2></div>
-<div class="cards"><article class="card rv d0"><span class="n">01</span><span class="badge">החל משמונה</span><h3>ארוחת בוקר</h3><p>ארוחת בוקר צרפתית החל משמונה, מתאימה גם לפגישה עם לקוחות.</p><a href="#reserver">שמרו מקום ←</a></article><article class="card rv d1"><span class="n">02</span><span class="badge">ראשון עד חמישי · <span class="ltr">12:00–14:00</span></span><h3>עסקית</h3><p>עסקית מראשון עד חמישי, בין שתים־עשרה לשתיים.</p><a href="#reserver">שמרו מקום ←</a></article><article class="card rv d2"><span class="n">03</span><span class="badge">ראשון עד חמישי · <span class="ltr">17:00–18:00</span></span><h3>הפי אוור</h3><p>הפי אוור מראשון עד חמישי, בין חמש לשש. ההטבה מגיל 18 בלבד. צריכה מופרזת של אלכוהול מסכנת חיים.</p><a href="#reserver">שמרו מקום ←</a></article><article class="card rv d0"><span class="n">04</span><span class="badge">מוצאי שבת · <span class="ltr">14.11.2026</span></span><h3>ערב רגאיי</h3><p>ערב רגאיי ברומן גארי. מוזיקה חיה בירושלים.</p><a href="https://romain-gary-happenings.vercel.app/reggae/" target="_blank" rel="noopener">שריינו מקום ←</a></article><article class="card rv d1"><span class="n">05</span><span class="badge">בהמשך</span><h3>ג׳אז ושאנסון</h3><p>בהמשך יהיו גם ערבי ג׳אז ושאנסון צרפתי.</p><a href="https://wa.me/972546657655?text=%D7%A9%D7%9C%D7%95%D7%9D%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%A2%D7%A8%D7%91%D7%99%20%D7%94%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94%20%D7%A9%D7%9C%20%D7%A8%D7%95%D7%9E%D7%9F%20%D7%92%D7%90%D7%A8%D7%99" target="_blank" rel="noopener">הצטרפו לרשימה ←</a></article><article class="card rv d2"><span class="n">06</span><span class="badge">בהזמנה מראש</span><h3>אירועים פרטיים</h3><p>ימי הולדת, מסיבות רווקות ורווקים ומפגשי קבוצות: המקום, התפריט והאווירה – מותאמים לכם. שלחו לנו תאריך ומספר משתתפים.</p><a href="https://wa.me/972546657655?text=%D7%A9%D7%9C%D7%95%D7%9D%21%20%D7%90%D7%A0%D7%97%D7%A0%D7%95%20%D7%9E%D7%AA%D7%9B%D7%A0%D7%A0%D7%99%D7%9D%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99.%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%3A%20___%20%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%3A%20___" target="_blank" rel="noopener">בדקו זמינות ←</a></article></div>
+<div class="cards"><article class="card rv d0"><span class="n">01</span><span class="badge">החל משמונה</span><h3>ארוחת בוקר</h3><p>ארוחת בוקר צרפתית החל משמונה, מתאימה גם לפגישה עם לקוחות.</p><a href="#reserver">שמרו מקום ←</a></article><article class="card rv d1"><span class="n">02</span><span class="badge">ראשון עד חמישי · <span class="ltr">12:00–17:00</span></span><h3>עסקית</h3><p>עסקית מראשון עד חמישי, בין שתים־עשרה לחמש.</p><a href="#reserver">שמרו מקום ←</a></article><article class="card rv d2"><span class="n">03</span><span class="badge">ראשון עד חמישי · <span class="ltr">17:00–18:00</span></span><h3>הפי אוור</h3><p>הפי אוור מראשון עד חמישי, בין חמש לשש. ההטבה מגיל 18 בלבד. צריכה מופרזת של אלכוהול מסכנת חיים.</p><a href="#reserver">שמרו מקום ←</a></article><article class="card rv d1"><span class="n">04</span><span class="badge">בהמשך</span><h3>ג׳אז ושאנסון</h3><p>בהמשך יהיו גם ערבי ג׳אז ושאנסון צרפתי.</p><a href="https://wa.me/972546657655?text=%D7%A9%D7%9C%D7%95%D7%9D%21%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%94%D7%A6%D7%98%D7%A8%D7%A3%20%D7%9C%D7%A8%D7%A9%D7%99%D7%9E%D7%AA%20%D7%A2%D7%A8%D7%91%D7%99%20%D7%94%D7%9E%D7%95%D7%96%D7%99%D7%A7%D7%94%20%D7%A9%D7%9C%20%D7%A8%D7%95%D7%9E%D7%9F%20%D7%92%D7%90%D7%A8%D7%99" target="_blank" rel="noopener">הצטרפו לרשימה ←</a></article><article class="card rv d2"><span class="n">05</span><span class="badge">בהזמנה מראש</span><h3>אירועים פרטיים</h3><p>ימי הולדת, מסיבות רווקות ורווקים ומפגשי קבוצות: המקום, התפריט והאווירה – מותאמים לכם. שלחו לנו תאריך ומספר משתתפים.</p><a href="https://wa.me/972546657655?text=%D7%A9%D7%9C%D7%95%D7%9D%21%20%D7%90%D7%A0%D7%97%D7%A0%D7%95%20%D7%9E%D7%AA%D7%9B%D7%A0%D7%A0%D7%99%D7%9D%20%D7%90%D7%99%D7%A8%D7%95%D7%A2%20%D7%A7%D7%91%D7%95%D7%A6%D7%AA%D7%99.%20%D7%AA%D7%90%D7%A8%D7%99%D7%9A%3A%20___%20%D7%9E%D7%A1%D7%A4%D7%A8%20%D7%9E%D7%A9%D7%AA%D7%AA%D7%A4%D7%99%D7%9D%3A%20___" target="_blank" rel="noopener">בדקו זמינות ←</a></article></div>
 </div></section>
 
 <section class="book" id="reserver" aria-labelledby="h-book"><div class="wrap book-grid">
