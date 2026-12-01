@@ -189,9 +189,16 @@ background:rgba(255,255,255,.03);color:var(--cream);font-family:var(--sans);text
 #rg-gate .b:focus-visible{box-shadow:0 0 0 3px rgba(231,207,152,.45)}
 #rg-gate .lg{margin:18px 0 0;font-family:var(--sans);font-size:13px;color:var(--muted);direction:ltr}
 #rg-gate .lg a{color:var(--gold2);text-decoration:none;padding:8px 6px;display:inline-block}
+#rg-gate .grp{border:1px solid rgba(201,164,92,.55);border-radius:4px;padding:12px 12px 0;margin:0 0 12px;background:rgba(255,255,255,.03)}
+#rg-gate .gl{margin:0 0 10px;font-family:var(--sans);font-size:14px;letter-spacing:.04em;color:var(--gold2)}
+#rg-gate .duo{display:flex;gap:10px}#rg-gate .duo .b{min-height:56px;padding:10px 8px;background:rgba(255,255,255,.04)}#rg-gate .duo .b b{font-size:16px}
+#rg-gate [hidden]{display:none!important}
+#rg-promo .pk{font-family:var(--sans);font-size:13px;letter-spacing:.08em;color:var(--gold2);margin:0 0 12px}
+#rg-promo .pt{font-family:var(--serif);font-size:clamp(26px,7vw,32px);line-height:1.2;margin:0 0 6px;color:var(--cream)}
+#rg-promo .ph{font-family:var(--sans);font-size:17px;color:#c9c1b1;margin:0 0 24px}
 @media (prefers-reduced-motion:no-preference){#rg-gate .in>*{opacity:0;transform:translateY(10px);animation:rgUp .6s var(--ease) forwards}
-#rg-gate .in>*:nth-child(2){animation-delay:.06s}#rg-gate .in>*:nth-child(3){animation-delay:.12s}#rg-gate .in>*:nth-child(4){animation-delay:.18s}
-#rg-gate .in>*:nth-child(5){animation-delay:.26s}#rg-gate .in>*:nth-child(6){animation-delay:.34s}#rg-gate .in>*:nth-child(7){animation-delay:.42s}#rg-gate .in>*:nth-child(8){animation-delay:.5s}
+
+
 @keyframes rgUp{to{opacity:1;transform:none}}}
 </style>
 <div class="in">
@@ -199,9 +206,22 @@ background:rgba(255,255,255,.03);color:var(--cream);font-family:var(--sans);text
 <p class="lz" aria-hidden="true">◆</p>
 <h2 id="rg-gate-t">ברוכים הבאים<br>לקפה ביסטרו רומן גארי</h2>
 <p class="q">מה תרצו לעשות?</p>
-<button type="button" class="b b1" id="rg-gate-go"><b>כניסה לאתר</b><small>תפריט והזמנת שולחן</small></button>
-<a class="b" href="https://search.google.com/local/writereview?placeid=ChIJ5YEl99UpAxURiVyrY5zJd4Y" target="_blank" rel="noopener"><b>השאירו לנו ביקורת בגוגל</b><small>זה לוקח רק דקה, ועוזר לנו מאוד</small></a>
-<a class="b" href="https://www.google.com/maps/place/?q=place_id:ChIJ5YEl99UpAxURiVyrY5zJd4Y" target="_blank" rel="noopener"><b>הביקורות עלינו בגוגל</b></a>
+<div id="rg-main">
+<button type="button" class="b b1" id="rg-gate-go"><b>כניסה לאתר</b></button>
+<div class="grp"><p class="gl">ביקורות בגוגל</p><div class="duo">
+<a class="b" href="https://search.google.com/local/writereview?placeid=ChIJ5YEl99UpAxURiVyrY5zJd4Y" target="_blank" rel="noopener"><b>להשאיר ביקורת</b></a>
+<a class="b" href="https://www.google.com/maps/place/?q=place_id:ChIJ5YEl99UpAxURiVyrY5zJd4Y" target="_blank" rel="noopener"><b>לקרוא ביקורות</b></a>
+</div></div>
+<a class="b" href="menu/menu-romain-gary.pdf" target="_blank" rel="noopener"><b>התפריט שלנו</b><small>כל המנות והמשקאות</small></a>
+<button type="button" class="b" id="rg-promo-open"><b>קבלו את המבצע שלכם</b></button>
+</div>
+<div id="rg-promo" hidden>
+<p class="pk">המבצע של עכשיו</p>
+<p class="pt">ארוחה עסקית + שתייה ב-68 ₪</p>
+<p class="ph">בשעות <span dir="ltr">12:00–17:00</span></p>
+<a class="b b1" href="#reserver" id="rg-promo-res"><b>הזמנת שולחן</b></a>
+<button type="button" class="b" id="rg-promo-close"><b>סגירה</b></button>
+</div>
 <p class="lg"><a href="fr/" hreflang="fr" lang="fr">Français</a> · <a href="en/" hreflang="en" lang="en">English</a></p>
 </div>
 <script>
@@ -209,7 +229,7 @@ background:rgba(255,255,255,.03);color:var(--cream);font-family:var(--sans);text
 (function(){try{var g=document.getElementById('rg-gate'),d=document.documentElement;
 if(location.search||location.hash||sessionStorage.getItem('rgGate')||(document.referrer&&document.referrer.indexOf(location.host)>-1))return;
 function c(){g.hidden=true;d.style.overflow='';try{sessionStorage.setItem('rgGate','1')}catch(e){}}
-g.hidden=false;d.style.overflow='hidden';var go=document.getElementById('rg-gate-go');go.onclick=c;
+g.hidden=false;d.style.overflow='hidden';var go=document.getElementById('rg-gate-go');go.onclick=c;var m=document.getElementById('rg-main'),p=document.getElementById('rg-promo'),q=g.querySelector('.q');document.getElementById('rg-promo-open').onclick=function(){m.hidden=q.hidden=true;p.hidden=false};document.getElementById('rg-promo-close').onclick=function(){p.hidden=true;m.hidden=q.hidden=false};document.getElementById('rg-promo-res').onclick=c;
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!g.hidden)c()});
 setTimeout(function(){try{go.focus({preventScroll:true})}catch(e){}},700)}catch(e){}})();
 </script>
