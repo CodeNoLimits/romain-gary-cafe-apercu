@@ -43,6 +43,7 @@ f.addEventListener('submit',function(ev){ev.preventDefault();
  chk('name',v.name.length>=2?'':T.e_name);
  chk('phone',/^\+?[0-9 ()-]{9,16}$/.test(v.phone)&&v.phone.replace(/\D/g,'').length>=9?'':T.e_phone);
  if(bad){f[bad].focus();return}
+ try{var ref=new URLSearchParams(location.search).get('ref')||'';fetch('https://hub.dreamnovamcp.com/rg-crm-9f4k2m8x7p3q6v1n/api/book',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.assign({},v,ref?{partner_code:ref,source:'\u05d4\u05e4\u05e0\u05d9\u05d9\u05ea \u05e9\u05d5\u05ea\u05e3 (QR)'}:{})),keepalive:true}).catch(function(){})}catch(e){}
  var url=waUrl(v);d.getElementById('ok-msg').textContent=buildMsg(v);d.getElementById('ok-link').href=url;
  ok.classList.add('show');ok.focus();window.open(url,'_blank','noopener');});
 })();
