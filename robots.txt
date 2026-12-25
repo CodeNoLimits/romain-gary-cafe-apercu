@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /v3/
+Disallow: /v4/
+
 Sitemap: https://romaingarycafebistro.com/sitemap.xml
